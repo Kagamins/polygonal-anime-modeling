@@ -60,6 +60,7 @@ Then ask in plain words:
 | [`gallery/`](gallery) | Pictures of finished characters |
 | [`CREDITS.md`](CREDITS.md) | Every video, article, paper, dataset and repository studied |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versions |
+| [`LICENSE`](LICENSE) | MIT, for the text and scripts |
 
 ## Requirements
 
@@ -82,4 +83,6 @@ This skill stands on the teaching of others, above all [2AM](https://www.youtube
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved for now. The works listed in CREDITS.md belong to their owners and keep their own licences.
+The text and scripts are under the [MIT licence](LICENSE): use, change and share them, also commercially, as long as you keep the copyright notice.
+
+Not covered: the characters and the pictures in `gallery/`, which stay with their owner and may not be reused, and the works listed in [CREDITS.md](CREDITS.md), which belong to their owners and keep their own licences.

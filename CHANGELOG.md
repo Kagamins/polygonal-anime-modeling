@@ -6,6 +6,7 @@
 - New scripts in `scripts/16_npc_rebuild`: the kit and two complete examples, an innkeeper (cloth, skirt, hair) and an oracle (armour, clear veil, rings).
 - An outline shader that leaves no specks of ink on fine faces.
 - [Gallery](README.md#gallery) of 15 finished characters.
+- MIT licence for the text and scripts. The characters and gallery pictures are not covered.
 
 ## 1.0.0 (26 December 2026)
 
