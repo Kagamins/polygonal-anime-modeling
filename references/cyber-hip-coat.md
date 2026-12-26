@@ -1,0 +1,24 @@
+# Extreme hip flexion and equipped coats
+
+Read alongside [cast motion](cast-motion.md). The examples below use the 21 December Cyber Agent and Solia studies. Recompute coverage for each new rig or animation set.
+
+## Fit the moving surface
+
+1. Check the neutral profile with the armature at rest. Join the suit across a short shared inseam bridge. Carry diagonal rows toward the outside of the front thigh and preserve the rear volume down to the fold. Keep rigid thigh plates and floating guards separate. Place V-shaped support rows on both sides of a hinge. Check that both halves actually share vertices after export, including the ends of the bridge.
+2. Record bind positions, skin joints and weights. Deduplicate positions within the same continuous surface to remove UV duplicates. Avoid merging unrelated layers. Compare each eligible edge with its own rest length over the same pose stream. Report the shortest and longest ratios, sample count and fraction outside the chosen range. Record whether triangulation diagonals count. Include the upper thigh and the next rigid transition so moving a bad fold lower cannot hide it. An edge check alone misses flips, volume loss and intersections.
+3. Try a broader hip weight gradient first. Use the actual rig. Eldreda had pelvic helper and thigh twist groups that Cyber Agent lacks. Copying a narrow division onto the studio bones concentrated the strain. If ordinary skin weights fail, solve bounded edge lengths on the posed surface with surrounding rows fixed. Include a margin above and below the measured region. Invert each vertex's blended linear skin transform to express the displacement in bind space. Check for singular transforms and reject unstable corrections.
+4. Compress the displacement samples into corrective shapes, then check the reconstructed poses again. Low average error can hide a large error on a short edge. Add difficult frames to the basis or constrain the reconstructed coefficients. Transfer motion to fitted straps by proximity in bind space, keeping disjoint plates independent. Inspect the interior of the thigh in a knee lift, a reversal and a duck. Inspect all three again with armor visible.
+5. Store signed shape weights. Check the number of weight channels, target order, sample times and values in each exported clip. A Blender action can have a separate slot for shape keys. Solia's five skeletal actions initially exported without their corrective curves. The revised GLB contains a weights channel for the leg mesh in each clip. Match the armature and Key slots in Blender when previewing. Bake a new clip or implement a pose driver before using these corrections on unseen motion.
+
+## Check the coat
+
+Drive the same character and each held piece from one synchronized capture. Track each grip independently. Apply a corrective joint rotation about its anatomical pivot to the affected chain, hand marker and rigid prop together. Confirm grip error separately from projectile direction, support-hand placement, contact timing and hitboxes. A change in the visible weapon path requires a new gameplay check before installation.
+
+Test both the fixed jacket and the loose panel against the complete held triangle mesh. Check the hem and lining against the posed lower body, guards, footwear and moving arms. Use the actual corrected surface. A sword test with leg proxies missed bow and gun-stock contacts. Blend a local lift across coat stations and time around a heel strike. For the free arm, identify the colliding triangle's weighted side instead of inferring handedness from world X. The right hand can cross the left side of the body.
+
+Sweep between recorded ticks. For this study we interpolated posed garment and limb vertices at three quarter steps per interval. We interpolated the rigid weapon orientation on the shortest quaternion arc, restored axis scale and re-centered the mesh on its interpolated grip. Recheck the entire affected window, including previously clean neighbors, after each change. Track unique ticks separately from pairs and reconstructed samples. Report coverage and exclusions. These samples do not guarantee clearance at every mathematical instant.
+
+## Worked examples
+
+- Cyber Agent results cover 38 paired loadouts, 6,343 captured ticks and 18,915 reconstructed times. The region from waist to upper thigh contained 4,082 unique triangle edges. Across 25,892,126 edge samples, 266,158 outside 0.5–1.5 times rest dropped to zero. The full-suit mesh uses 76 signed corrective shapes, also transferred to four trim and garter meshes. Check memory and skinning cost before using that many targets in a match.
+- Solia audit covers 189 sampled frames across Guard, Walk, Sprint, Cross and Duck on the studio rig. A connected 1,464-face leg suit uses 50 corrective shapes. This is a separate rig and motion set. Its measurements use Blender edges and exclude the exported triangle diagonals.

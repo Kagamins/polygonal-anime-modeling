@@ -1,0 +1,14 @@
+numpy
+opencv-python
+scipy
+Pillow
+# drawing maps and wire pictures
+cairocffi
+matplotlib
+# unwrapping and baking in 15_head_shape
+xatlas
+triangle
+shapely
+embreex
+# Blender as a Python module, if you do not run the scripts inside Blender:
+# bpy

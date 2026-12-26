@@ -1,0 +1,73 @@
+what toon.gdshader gets for the face shadow map, as a diff
+--- toon.gdshader
++++ toon_face.gdshader
+@@ -81,5 +81,28 @@
+ varying vec3 wpos;
+ 
++// --- face shadow map (after 2AM): eight drawn frames blended into one picture, see facemap.py ---
++uniform bool face_on = false;
++uniform sampler2D face_map : filter_linear, repeat_disable;   // R: how far round to the front the light must be, light on the head's +x side; G: the same, light on the other side
++uniform float face_soft = 0.010;      // half width of the shade's edge
++uniform vec4 face_tone : source_color = vec4(0.80, 0.47, 0.44, 1.0);   // skin's shade: warmer, not greyer
++uniform float face_lit = 0.78;
++instance uniform vec4 head_q = vec4(0.0);   // the head's rotation (quaternion), from face_head.gd; 0: not set, normal shading
++varying vec3 head_r;
++varying vec3 head_f;
++varying float face_k;
++varying vec2 face_v;
++varying vec3 head_spot;   // the one place where shade from other things is looked up: before the head, toward the sun
++instance uniform vec4 head_at = vec4(0.0);   // xyz: middle of the head in the world, w: how far to go toward the sun
++
++vec3 q_turn(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
++
+ void vertex() {
++	face_k = 0.0;
++	if (face_on && dot(head_q, head_q) > 0.5) {
++		head_r = (VIEW_MATRIX * vec4(q_turn(head_q, vec3(1.0, 0.0, 0.0)), 0.0)).xyz;
++		head_f = (VIEW_MATRIX * vec4(q_turn(head_q, vec3(0.0, 0.0, 1.0)), 0.0)).xyz;
++		head_spot = (VIEW_MATRIX * vec4(head_at.xyz, 1.0)).xyz;
++		face_k = 1.0;
++	}
+ 	wny = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y;
+ 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+@@ -105,4 +128,9 @@
+ 
+ void fragment() {
++	if (face_on && face_k > 0.5) {
++		face_v = texture(face_map, UV2).rg;
++		// hair, nose and hands draw no shadow across the drawn face; a wall or a roof still darkens all of it
++		LIGHT_VERTEX = head_spot;
++	}
+ 	if (!no_cut && !IN_SHADOW_PASS && cut_away(VERTEX, (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, SCREEN_UV, VIEWPORT_SIZE)) {
+ 		discard;
+@@ -311,7 +339,22 @@
+ 		}
+ 	}
++	vec3 shade_l = shade.rgb;
++	float face_here = 0.0;
++	if (face_on && face_k > 0.5) {
++		// where does this light stand round the head? only the level direction counts
++		float lr = dot(head_r, LIGHT);
++		float lf = dot(head_f, LIGHT);
++		float len = sqrt(lr * lr + lf * lf);
++		float c = min(mix(0.92, lf / max(len, 1e-4) * 0.5 + 0.5, smoothstep(0.10, 0.35, len)), 0.985);   // straight from above or below: as from the front
++		float need = lr >= 0.0 ? face_v.x : face_v.y;
++		// one key light draws the shapes; lamps only lay a soft colour over the side they stand on
++		lit = LIGHT_IS_DIRECTIONAL ? smoothstep(need - face_soft, need + face_soft, c) : smoothstep(-0.7, 1.0, nl);
++		l = lit * face_lit;
++		shade_l = face_tone.rgb;
++		face_here = 1.0;
++	}
+ 	l *= att;
+ 	// the shade colour fills the unlit side so skin and cloth never go fully black
+-	vec3 fill = shade.rgb * 0.5 * att * (1.0 - l);
++	vec3 fill = shade_l * 0.5 * att * (1.0 - l);
+ 	// (the engine multiplies the diffuse light by the albedo afterwards.) The lit side is pushed
+ 	// toward the surface's own hue at full strength: light on blue cloth is bluer, not greyer --
+@@ -343,5 +386,5 @@
+ 		// back light: the sun or moon behind a model draws a bright edge round it
+ 		float back = clamp(dot(LIGHT, -VIEW), 0.0, 1.0);
+-		DIFFUSE_LIGHT += LIGHT_COLOR * smoothstep(0.35, 0.6, pow(fr, 4.0) * (0.4 + back)) * rim_light * back * att;
++		DIFFUSE_LIGHT += LIGHT_COLOR * smoothstep(0.35, 0.6, pow(fr, 4.0) * (0.4 + back)) * rim_light * back * att * (1.0 - face_here);
+ 		// actors: a hard rim on the edge that faces the light, in the light's own colour (it reads
+ 		// on black armour, where a rim made of the albedo cannot)

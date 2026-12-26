@@ -1,0 +1,51 @@
+# Building hair: sheets, whorls, long hair, bobs
+
+- **Hair construction.** For a fork near the tip, keep a common stem. For a curl leaving halfway down a lock, open a side face and grow a branch. See [Branched hair in Blender](hair-topology.md) for the join, seams and unwrap check. For an existing fitted style, start with [hair fitting](hair-fit.md).
+- **Welded sheets** (tested). When the art shows one broad rim, split each sheet into points near its ends. Try back, upper sides and bangs, plus sidelocks. Carry the slant of the split into each point.
+  - Make the sheet a bell: it flares outward before it splits, and the points run on from the flare without twisting. Points that turn their width to face the camera look like lumps from the side. (tested)
+  - Space the rows by distance along the surface, not by angle, or they bunch up at the crown and the silhouette gets a corner. Use half as many columns over the crown, with one row of triangles where they double (tested), or the 4 to 2 pattern for all quads.
+  - The first ring of a point stays square to the sheet and turns gradually over the next half of its length. If it turns at once it folds over its neighbour, which shows as a black wedge. (tested)
+  - Close the side edges of every sheet as well as lining it.
+  - Leave the scalp under the hair open, with no faces. Lyney's face is only a mask: it ends under the fringe and in front of the ears; ears and neck belong to the body skin.
+  - Give every open sheet an inner lining 3 mm inside, faces reversed. Without it the outline hull shows through from within as a brown patch behind the neck. (tested)
+  - For a flick to show in the silhouette, its broad side must face the camera. Flat locks seen edge-on vanish. Add radial flicks at several angles, not only left and right, and look at 3/4 view.
+  - **Hair from a whorl** (from hair topology charts; tested on Solia, 18 Dec 2026). Use this layout when the locks radiate from a visible crown:
+    - Pick the whorl first: one point at the back of the crown, usually off centre, where the parting starts. Every column runs out from it and every row is a ring round it. Take paths as arcs on a dome fitted to the sheet's hair outline (front and back views), from the whorl to where each lock leaves the dome.
+    - Three groups: front (fringe), sides, back. Lay them out as locks round the whorl, about 18 for short hair, each with 2 columns, or 4 if it is wider than about 6 cm.
+    - Weld the crown: neighbours share their edge line down to where they part. Each lock then carries its own columns on to its tip. Separate locks from the whorl down gave an ink line at every lock; the welded crown reads as one calm cap, as on most sheets.
+    - Stagger the heights where the locks part by 1-2 cm, or the notches line up like a comb.
+    - Let the crown open out like a bell (about 13 mm) at sides and back before the locks leave it.
+    - A free lock: its centre line, then width growing a little and tapering straight to the tip, a raised middle line, one point underneath for thickness (30-40 % of the width). Close the tip with one or two quads.
+    - Flicks that must show from the front stand like fins: turn the lock 55-60 degrees about its own line as it leaves the head. Lying flat they are seen edge-on and vanish.
+    - Layers under the crown (short hair: two more, 9-11 locks each) are closed locks of their own, rooted out of sight half way down the dome, each layer at least 7 mm below the one above.
+    - Inner cap: a closed cap 13 mm inside the dome, tucked in to the hairline all round. A hand-built head is open under the hair, so the cap is what closes it.
+    - Fringe tips: keep them 10-17 mm off the face and above the lash line, or they hide an eye from a high camera. Measure the face's depth at each tip.
+    - UVs: every lock one straight upright strip from whorl to tip, its underside a narrow strip beside it. Paint by place on the head (a light band at one height, deeper ends), so the band runs round the head across all locks.
+    - Check overlaps with a z-buffer picture, each lock in its own colour. A painter-sorted picture shows saw teeth that are not there.
+    - Solia: 41 locks, 1,492 quads and 68 triangles (3,052 triangles; her old hair had 2,642). Tools: `scripts/07_hair/hair_whorl_locks.py` (one line of numbers per lock) and `scripts/00_common/zr.py`.
+    - Weak spot: many thin locks make the rim more feathered than a sheet with a few broad flares. For broad flares use fewer, wider locks in the top layer.
+  - **Map the hair before building it** (after a chart of a short bob drawn as one welded sheet, and part views from an image model; tested on Solia, 18 Dec 2026). Draw the map from the same list the mesh is built from, over the concept's front, side and back and from above, and show it before judging the mesh:
+    - On the map: the pole (whorl) and the rings round it; the parting as a line from the pole to the forehead; regions in colours (fringe, the other side of the parting, sides, back, each lower layer); the line where each sheet parts into points; a mark where columns double.
+    - Read the layers off the sheet's outline: each flick with a level underside is the rim of one bell. Solia has three at the sides and two at the back.
+    - Columns run out from the pole and from the parting and sweep back over the sides. Bend each column through a point 40-60 degrees further forward, high on the dome. Straight meridians look like a helmet.
+    - Each layer is one welded sheet: neighbours share their edge from the first ring, through the bell, to about two thirds of the way to the tips. Only the last third is separate points. Few, broad points (4 columns each): 12 in the top sheet of a short bob.
+    - Keep the tips of one layer on one level ellipse. A bell is seen edge-on at the outline, so staggered tips show from the front as a row of thin spikes; a level rim fills in as one broad flick.
+    - Where the side view shows no flick at the back, let the top sheet lie on the layer below, its tips about 4 mm outside it.
+    - Clumps are pleats: push the shared edge lines in 3 mm, more towards the rim, none near the pole, and paint a 2 mm dark line in each pleat that fades out towards the crown. The parting is the deepest pleat and keeps its line. Without the painted lines a welded sheet reads as a plain cap.
+    - Halve the columns for the first two rings: one quad and one triangle per pair where they double.
+    - Line each sheet from where it lifts off the head, and close the open ends of the lower sheets with walls.
+    - Shade: blend the normals 85 % toward a round head at the crown, falling to 35 % at the rim.
+    - Solia: 31 locks, 1,636 quads and 82 triangles (3,354 triangles). Tools: `scripts/07_hair/hair_map_sheets.py` and `hair_map_draw.py`.
+    - Still weak: the nape points come out as a regular row. Vary their width and length by hand.
+  - **Long hair and its chains** (tested on Silver, 19 Dec 2026). Silver uses a welded sheet with three kinds of ends and its own chains:
+    - One pole, rings, 48 columns. Round the rim the columns go to a fringe (points of 2-4 columns), one long lock in front of each ear (4 columns, closed), and a back sheet. Neighbours of very different length part at the rim; inside a group they stay welded.
+    - Back sheet: a half ellipse behind a line that moves back to clear the shoulders (about 4.5 cm behind the middle of the body at shoulder height). Welded for about two thirds of its length, then points of 2-4 columns over the last four rows. Tips: longest in the middle, shorter at the sides.
+    - Line the whole sheet (12 mm inside on the head, 7 mm on the hanging part, thinning to 1 mm at the tips) and wall every open edge.
+    - Delete the top of the head under the hair, and make the dome 5 mm or more larger than the forehead, or skin pokes through at the temples.
+    - Never keep the chains of the hair you replace. Remove them and lay new ones along the new columns: one chain per 6-8 columns of the back sheet, one per lock. The fringe stays on the head.
+    - Few, long bones: three swinging bones of about 18 cm in a chain to the hips. Five bones of 11 cm swung wildly in a sprint and crumpled the sheet, for the same reason as with jiggle bones.
+    - Weights: across, a straight blend between the two nearest chains; along, one bone alone in the middle of its length and half and half at each joint.
+    - Feel for hip-length hair: `k30d80g35` (stiffness 3.0, drag 0.8, gravity 0.35). Softer (1.4, 0.55, 0.18) folded the sheet on itself in a sprint.
+    - Test with the springs running (walk, sprint, idle, from behind and in front), not with frozen frames. Still weak: arms pass through a back sheet wider than the shoulders, so keep it under about 40 cm.
+  - **Sheets traced from the drawing** (tested on Leon D, 23 Dec 2026): two closed sheets, front and back, whose edges are typed in as pixels of the art and part late into uneven points. Shade, shine and thin lines are read out of the same drawings. It replaced rows of tubes, which looked like ropes. See [traced sheets](leon-sheets-plates-shade.md).
+  - **Short bob** (tested on Cyber Agent, 19 Dec 2026): same pole, rings and 48 columns. Side parting about 25 degrees off the middle; a fringe of 4 points over the columns in front of the parting, swept to one cheek and kept 14 mm off the face; the rest one welded bell that parts into 9 points of 4 columns over its last third, the line at the nape about 3.5 cm higher than at the sides (A-line). Line it and wall the open edges: 2,040 triangles. Chains: 5 short ones of 2 bones on the head (`k60d80g10`). They swing 5 degrees idle, 13 walking, about 33 sprinting; a stiffer feel (k80) suits a short bob better.

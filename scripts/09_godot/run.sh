@@ -1,0 +1,1 @@
+cd work/gt; timeout 590 xvfb-run -a work/gd/Godot_v4.7.2-stable_linux.x86_64 --path . --rendering-method gl_compatibility -s res://$1 -- ${@:2} 2>&1 | grep -E "MESH|faces|SCRIPT|res://|rror|T:" | grep -v "ALSA\|audio\|snd_" 
